@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAMBURGUERIA NA HORA – Cardápio</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap');
+
+    body, h1, h2, h3, h4, h5, h6, p, a, li, button, .menu-title {
+      font-family: 'Luckiest Guy', cursive !important;
+    }
+
+    :root{
+      --yellow:#f7d33d;
+      --red:#c51616;
+      --dark:#1a1a1a;
+      --light:#fff;
+    }
+
+    body{ margin:0; background:#ffeb3b; color:var(--dark) }
+    header{ background:var(--red); padding:20px; display:flex; align-items:center; gap:14px; color:white; }
+    header img{height:60px;border-radius:50%;object-fit:cover}{height:60px}
+    header .logo-text{ display:flex; flex-direction: column; }
+    header .logo-text .thin-font { font-size:18px; }
+    header .logo-text .bold-font { font-size:24px; }
+
+    /* 📞 BLOCO DO TELEFONE */
+    .phone-box{
+      margin-left:auto;
+      font-size:18px;
+      font-weight:bold;
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+    .phone-box a{
+      color:white;
+      text-decoration:none;
+    }
+
+    .container{max-width:1100px;margin:25px auto;padding:0 16px}
+    .menu-title{text-align:center;font-size:32px;margin-bottom:20px;color:var(--red);}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+    .card{background:var(--light);border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,0.2);overflow:hidden;text-align:center;padding-bottom:12px}
+    .card img{width:100%;height:170px;object-fit:cover}
+    .card h3{margin:10px 0;font-size:16px;font-weight:700;color:#000;}
+    .price{font-weight:700;font-size:18px;margin-bottom:10px;color:var(--dark)}
+    .btn-pedir{margin-top:5px;padding:10px 15px;background:#e53935;color:white;border:none;border-radius:10px;font-size:18px;cursor:pointer;width:90%}
+
+    /* ANIMAÇÃO DO BOTÃO PEDIR */
+    .btn-pedir {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-pedir.clicked {
+      transform: scale(1.1);
+      box-shadow: 0 0 12px rgba(255,255,255,0.9);
+    }
+
+    #pedidoBox{max-width:600px;margin:40px auto;background:white;padding:20px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,0.25)}
+    #selecionados li{font-size:18px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+    .item-info{flex:1; display:flex; justify-content:space-between; align-items:center}
+    #total{font-size:22px;margin-top:15px;font-weight:bold}
+    .qty-btn{margin:0 5px;padding:2px 8px;font-size:16px;cursor:pointer;background:#c51616;color:white;border:none;border-radius:5px}
+    .qty-display{margin:0 5px;font-weight:bold;font-size:16px;}
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="img/logo.png" alt="Logo da Hamburgueria">
+  <div class="logo-text">
+    <div class="thin-font">HAMBURGUERIA</div>
+    <div class="bold-font">NA HORA</div>
+  </div>
+
+  <!-- 📞 TELEFONE ADICIONADO AQUI -->
+  <div class="phone-box">
+    📞 <a href="tel:+553598244473">(35) 99824-4473</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="menu-title">CARDÁPIO</div>
+  <div class="menu-grid">
+
+    <div class="card">
+      <img src="img/produtos/produto1.png" alt="Produto 1">
+      <h3>Combo na Caixa Especial 1 Lanche + Refrigerante 500ml <br> (Gratuito)</h3>
+      <div class="price">R$ 64,99</div>
+      <button class="btn-pedir" onclick="adicionarAoPedido('Combo na Caixa Especial 1', 64.99); animarBotao(this)">Pedir</button>
+    </div>
+
+    <div class="card">
+      <img src="img/produtos/produto2.png" alt="Produto 2">
+      <h3>Combo na Caixa Especial 2 Lanches + Refrigerante 500ml (Gratuito)</h3>
+      <div class="price">R$ 89,99</div>
+      <button class="btn-pedir" onclick="adicionarAoPedido('Combo na Caixa Especial 2', 89.99); animarBotao(this)">Pedir</button>
+    </div>
+
+    <div class="card">
+      <img src="img/produtos/produto3.png" alt="Produto 3">
+      <h3>Combo na Caixa Premium 2 Lanches + Refrigerante 500ml (Gratuito)</h3>
+      <div class="price">R$ 97,99</div>
+      <button class="btn-pedir" onclick="adicionarAoPedido('Combo na Caixa Premium 2', 97.99); animarBotao(this)">Pedir</button>
+    </div>
+
+    <div class="card">
+      <img src="img/produtos/produto4.png" alt="Produto 4">
+      <h3>Combo na Caixa VIP 2 Lanches + Refrigerante 500ml <br>(Gratuito)</h3>
+      <div class="price">R$ 97,99</div>
+      <button class="btn-pedir" onclick="adicionarAoPedido('Combo na Caixa VIP 2', 97.99); animarBotao(this)">Pedir</button>
+    </div>
+
+    <div class="card">
+      <img src="img/produtos/produto5.png" alt="Produto 5">
+      <h3>Combo na Caixa Especial 5 Lanches + Refrigerante 2L (Gratuito)</h3>
+      <div class="price">R$ 119,99</div>
+      <button class="btn-pedir" onclick="adicionarAoPedido('Combo na Caixa Especial 5', 119.99); animarBotao(this)">Pedir</button>
+    </div>
+
+    <div class="card">
+      <img src="img/produtos/produto6.png" alt="Produto 6">
+      <h3>Combo na Caixa Especial 6 Lanches + Refrigerante 2L (Gratuito)</h3>
+      <div class="price">R$ 129,99</div>
+      <button class="btn-pedir" onclick="adicionarAoPedido('Combo na Caixa Especial 6', 129.99); animarBotao(this)">Pedir</button>
+    </div>
+
+    <div class="card">
+      <img src="img/produtos/produto7.png" alt="Produto 7">
+      <h3>Combo na Caixa Especial 4 Lanches + Refrigerante 2L (Gratuito)</h3>
+      <div class="price">R$ 99,99</div>
+      <button class="btn-pedir" onclick="adicionarAoPedido('Combo na Caixa Especial 4', 99.99); animarBotao(this)">Pedir</button>
+    </div>
+
+    <div class="card">
+      <img src="img/produtos/produto8.png" alt="Produto 8">
+      <h3>Combo na Caixa Especial 3 Lanches + Refrigerante 2L (Gratuito)</h3>
+      <div class="price">R$ 97,99</div>
+      <button class="btn-pedir" onclick="adicionarAoPedido('Combo na Caixa Especial 3', 97.99); animarBotao(this)">Pedir</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const ownerPhone = '5535998344473';
+let carrinho = {};
+
+/* FUNÇÃO DA ANIMAÇÃO */
+function animarBotao(botao){
+  botao.classList.add("clicked");
+  setTimeout(() => botao.classList.remove("clicked"), 150);
+}
+
+function atualizarCarrinho(){
+  const lista = document.getElementById('selecionados');
+  lista.innerHTML = '';
+  let total = 0;
+  for(let item in carrinho){
+    let preco = carrinho[item].preco;
+    let quantidade = carrinho[item].qtd;
+    total += preco*quantidade;
+
+    const li = document.createElement('li');
+    const infoDiv = document.createElement('div');
+    infoDiv.className = 'item-info';
+    infoDiv.innerHTML = `<span>${item} — R$ ${preco.toFixed(2)}</span>`;
+
+    const btnDiv = document.createElement('div');
+    btnDiv.innerHTML = `<button class='qty-btn' onclick="alterarQtd('${item}', -1)">-</button>` +
+                       `<span class='qty-display'>x${quantidade}</span>` +
+                       `<button class='qty-btn' onclick="alterarQtd('${item}', 1)">+</button>`;
+
+    li.appendChild(infoDiv);
+    li.appendChild(btnDiv);
+    lista.appendChild(li);
+  }
+  document.getElementById('total').textContent = `Total: R$ ${total.toFixed(2)}`;
+}
+
+function adicionarAoPedido(item, preco){
+  if(carrinho[item]){
+    carrinho[item].qtd += 1;
+  } else {
+    carrinho[item] = {preco: preco, qtd:1};
+  }
+  atualizarCarrinho();
+}
+
+function alterarQtd(item, delta){
+  carrinho[item].qtd += delta;
+  if(carrinho[item].qtd <=0) delete carrinho[item];
+  atualizarCarrinho();
+}
+
+function enviarPedido(){
+  if(Object.keys(carrinho).length ===0){alert('Seu pedido está vazio'); return;}
+  
+  let texto = 'Olá! Quero fazer um pedido:\n\n';
+  let totalCompra = 0;
+
+  for(let item in carrinho){
+    let subtotal = carrinho[item].preco * carrinho[item].qtd;
+    totalCompra += subtotal;
+
+    texto += `🍔 x${carrinho[item].qtd} ${item} – R$ ${subtotal.toFixed(2)}\n`;
+  }
+
+  texto += `\nTotal da compra: R$ ${totalCompra.toFixed(2)}`;
+  
+  let mensagem = encodeURIComponent(texto);
+  window.open(`https://wa.me/${ownerPhone}?text=${mensagem}`, '_blank');
+}
+</script>
+
+<div id="pedidoBox">
+  <h2 style="text-align:center;">Seu pedido</h2>
+  <ul id="selecionados"></ul>
+  <div id="total">Total: R$ 0,00</div>
+  <button onclick="enviarPedido()" style="margin-top:20px;width:100%;padding:15px;font-size:22px;background:#000;color:white;border:none;border-radius:12px;cursor:pointer;">Finalizar Pedido</button>
+</div>
+
+<div class="container" style="margin-top:40px; text-align:center;">
+  <h2>Localização</h2>
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3688.317287971718!2d-45.46499310000001!3d-22.4170806!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cb7b002c313cd1%3A0xbe84851f97ebce36!2sNa%20Hora%20Hamburgueria!5e0!3m2!1sen!2sbr!4v1763679490915!5m2!1sen!2sbr" width="100%" height="350" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+</body>
+</html>
